@@ -1,0 +1,76 @@
+:root{
+  --bg: #fafafa;
+  --muted: #666;
+  --accent: #222;
+  --card: #fff;
+  --primary: #1b1b1b;
+}
+
+*{box-sizing: border-box}
+body{
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  margin:0;
+  background: var(--bg);
+  color: var(--primary);
+}
+
+.site-header{
+  background: #2f2f2f;
+  color: #fff;
+  padding: 10px 20px;
+  position: sticky;
+  top:0;
+  z-index: 20;
+}
+.nav-wrap{
+  max-width: 1100px;
+  margin: 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{font-weight:700}
+nav a{ color:#fff; margin-left:18px; text-decoration:none; font-size:15px }
+
+.container{ max-width:1100px; margin:30px auto; padding:0 20px}
+
+.app-grid{
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* video panel */
+.video-panel h1{ text-align:center; margin-bottom:6px }
+.video-panel p{ text-align:center; color:var(--muted) }
+.controls{ display:flex; gap:10px; justify-content:center; align-items:center; margin:12px 0 }
+.btn{
+  background:#fff; border:1px solid #ccc; padding:10px 14px; cursor:pointer; border-radius:6px; font-weight:600;
+}
+.btn-muted{ background:#f0f0f0 }
+.video-wrap{
+  display:flex; justify-content:center; align-items:center; padding:18px; background: #fff; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+.video-wrap img{ max-width:100%; width:640px; height:auto; border-radius:6px; background:#000 }
+
+/* info panel */
+.info-panel{ position: sticky; top:86px; }
+.info-card{
+  display:flex; gap:12px; background:#fff; padding:12px; border-radius:8px; box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+  align-items:center;
+}
+.swatch{ width:72px; height:72px; border-radius:8px; border:1px solid #ddd; background:#000 }
+.details div{ margin-bottom:6px; color:#222; font-size:14px }
+
+.palette{ display:flex; gap:8px; margin-top:10px }
+.p-swatch{ width:48px; height:32px; border-radius:6px; border:1px solid #ddd }
+
+/* help & footer */
+.help{ margin-top:14px; color:var(--muted) }
+.static-page{ background:#fff; padding:18px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+
+/* footer */
+.site-footer{
+  text-align:center; padding:14px; color:#fff; background:#2f2f2f; margin-top:30px;
+}

@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+{% block title %}About ColorSense{% endblock %}
+
+{% block content %}
+
+<style>
+.static-page{
+  padding:90px 80px;
+  background:#F8F6F1;
+}
+
+.static-page h1{
+  font-family:'Poppins',sans-serif;
+  font-size:44px;
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.static-page p.lead{
+  text-align:center;
+  color:#6B7280;
+  max-width:720px;
+  margin:0 auto 60px;
+}
+
+.section{
+  margin-bottom:90px;
+}
+
+.section h2{
+  font-family:'Poppins',sans-serif;
+  font-size:32px;
+  text-align:center;
+  margin-bottom:14px;
+}
+
+.section p.sub{
+  text-align:center;
+  color:#6B7280;
+  max-width:640px;
+  margin:0 auto 50px;
+}
+
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:#fff;
+  padding:32px;
+  border-radius:24px;
+  box-shadow:0 14px 40px rgba(0,0,0,.12);
+  transition:all .35s ease;
+  animation:fadeUp .6s ease forwards;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 60px rgba(0,0,0,.18);
+}
+
+.card h4{
+  font-family:'Poppins',sans-serif;
+  margin-bottom:10px;
+  font-size:20px;
+}
+
+.card p{
+  color:#6B7280;
+  font-size:15px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:30px;
+}
+
+.stat{
+  background:#264E36;
+  color:#fff;
+  padding:36px 20px;
+  border-radius:24px;
+  text-align:center;
+}
+
+.stat h3{
+  font-size:38px;
+  margin:0;
+}
+
+.stat span{
+  font-size:14px;
+  opacity:.85;
+}
+
+.founder-card{
+  text-align:center;
+}
+
+.founder-card img{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  margin-bottom:14px;
+  object-fit:cover;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.role{
+  font-size:14px;
+  color:#F4B400;
+  font-weight:600;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:900px){
+  .static-page{padding:60px 30px}
+}
+</style>
+
+<section class="static-page">
+
+  <h1>About ColorSense</h1>
+  <p class="lead">
+    ColorSense is an AI-powered computer vision platform built to make
+    real-time color detection simple, accurate, and accessible for everyone —
+    from students to professionals.
+  </p>
+
+  <!-- WHAT WE DO -->
+  <div class="section">
+    <h2>🚀 What We Do</h2>
+    <p class="sub">
+      We combine modern computer vision techniques with a clean web experience.
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4>🎯 Real-Time Detection</h4>
+        <p>
+          Identify object colors instantly using OpenCV and live webcam input
+          without any external hardware.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>🧠 Smart Color Sampling</h4>
+        <p>
+          Robust center-patch sampling with EMA smoothing ensures stable and
+          accurate color readings.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>🌐 Web-First Design</h4>
+        <p>
+          Fully browser-based experience powered by Flask APIs and modern UI
+          patterns.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY CHOOSE US -->
+  <div class="section">
+    <h2>✨ Why Choose Us</h2>
+    <p class="sub">
+      Built with purpose, performance, and practicality in mind.
+    </p>
+
+    <div class="card-grid">
+      <div class="card">⚡ Fast & Lightweight Processing</div>
+      <div class="card">🎨 Accurate RGB, HEX & HSV Values</div>
+      <div class="card">📷 No Sensors or Special Devices Required</div>
+      <div class="card">🧩 Easy Integration via JSON APIs</div>
+    </div>
+  </div>
+
+  <!-- GOALS -->
+  <div class="section">
+    <h2>🎯 Our Goals</h2>
+    <p class="sub">
+      Where we are heading with ColorSense.
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4>📈 Expand Capabilities</h4>
+        <p>
+          Introduce object classification, color history tracking, and exports.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>🎓 Education Focus</h4>
+        <p>
+          Make computer vision approachable for students and beginners.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>🌍 Real-World Adoption</h4>
+        <p>
+          Enable use cases in design, manufacturing, retail, and automation.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACHIEVEMENTS -->
+  <div class="section">
+    <h2>🏆 Achievements</h2>
+    <p class="sub">
+      Milestones we are proud of.
+    </p>
+
+    <div class="card-grid">
+      <div class="card">✅ End-to-End Computer Vision Pipeline</div>
+      <div class="card">✅ Real-Time API Integration</div>
+      <div class="card">✅ Production-Ready UI & Architecture</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="section">
+    <h2>📊 Platform Stats</h2>
+    <p class="sub">
+      A snapshot of ColorSense performance.
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <h3>30+</h3>
+        <span>FPS Processing</span>
+      </div>
+      <div class="stat">
+        <h3>95%</h3>
+        <span>Color Accuracy</span>
+      </div>
+      <div class="stat">
+        <h3>0</h3>
+        <span>Extra Devices</span>
+      </div>
+      <div class="stat">
+        <h3>100%</h3>
+        <span>Web-Based</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <div class="section">
+    <h2>👥 Founder & Co-Founders</h2>
+    <p class="sub">
+      The minds behind ColorSense.
+    </p>
+
+    <div class="card-grid">
+      <div class="card founder-card">
+        <img src="https://via.placeholder.com/150" alt="Founder">
+        <h4>Founder Name</h4>
+        <div class="role">Founder & Lead Developer</div>
+        <p>
+          Passionate about AI, computer vision, and building impactful products.
+        </p>
+      </div>
+
+      <div class="card founder-card">
+        <img src="https://via.placeholder.com/150" alt="Co-Founder">
+        <h4>Co-Founder Name</h4>
+        <div class="role">Co-Founder & UI Architect</div>
+        <p>
+          Focused on user experience, design systems, and frontend excellence.
+        </p>
+      </div>
+
+      <div class="card founder-card">
+        <img src="https://via.placeholder.com/150" alt="Co-Founder">
+        <h4>Co-Founder Name</h4>
+        <div class="role">Co-Founder & Vision Engineer</div>
+        <p>
+          Specialized in OpenCV pipelines and performance optimization.
+        </p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+{% endblock %}

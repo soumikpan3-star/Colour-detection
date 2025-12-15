@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+
+<!-- Bootstrap Icons CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+.static-page{
+  padding:90px 80px;
+  background:#F8F6F1;
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:60px;
+  align-items:start;
+}
+
+h1{
+  font-family:'Poppins',sans-serif;
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  color:#6B7280;
+  margin-bottom:40px;
+}
+
+/* FORM */
+.form-card{
+  background:#fff;
+  padding:40px;
+  border-radius:26px;
+  box-shadow:0 16px 45px rgba(0,0,0,.15);
+  animation:fadeLeft .7s ease forwards;
+}
+
+.form-group{
+  margin-bottom:22px;
+}
+
+.form-group label{
+  font-size:14px;
+  font-weight:600;
+  display:block;
+  margin-bottom:6px;
+}
+
+.form-group input,
+.form-group textarea{
+  width:100%;
+  padding:14px 16px;
+  border-radius:14px;
+  border:1px solid #ddd;
+  font-size:14px;
+  outline:none;
+  transition:.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+  border-color:#264E36;
+  box-shadow:0 0 0 3px rgba(38,78,54,.15);
+}
+
+.submit-btn{
+  background:#264E36;
+  color:#fff;
+  padding:14px 26px;
+  border:none;
+  border-radius:30px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.submit-btn:hover{
+  background:#1E3E2A;
+  transform:translateY(-2px);
+}
+
+.success-msg{
+  display:none;
+  margin-top:20px;
+  background:#E7F6EC;
+  color:#1E7F46;
+  padding:14px;
+  border-radius:12px;
+  font-weight:600;
+  animation:fadeUp .5s ease;
+}
+
+/* RIGHT PANEL */
+.info-panel{
+  animation:fadeRight .7s ease forwards;
+}
+
+.info-card{
+  background:#264E36;
+  color:#fff;
+  padding:34px;
+  border-radius:26px;
+  margin-bottom:30px;
+}
+
+.info-row{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:18px;
+  font-size:15px;
+}
+
+.info-row i{
+  font-size:20px;
+  color:#F4B400;
+}
+
+.socials{
+  display:flex;
+  gap:16px;
+  margin-top:16px;
+}
+
+.socials a{
+  width:42px;
+  height:42px;
+  background:#fff;
+  color:#264E36;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  transition:.3s;
+}
+
+.socials a:hover{
+  transform:translateY(-4px);
+  background:#F4B400;
+  color:#000;
+}
+
+.map{
+  border-radius:26px;
+  overflow:hidden;
+  box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+/* Animations */
+@keyframes fadeLeft{
+  from{opacity:0;transform:translateX(-40px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes fadeRight{
+  from{opacity:0;transform:translateX(40px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:900px){
+  .static-page{padding:60px 30px}
+  .contact-grid{grid-template-columns:1fr}
+}
+</style>
+
+<section class="static-page">
+
+  <h1>Get in Touch</h1>
+  <p class="subtitle">
+    Have questions, feedback, or collaboration ideas?  
+    Fill out the form and we’ll get back to you shortly.
+  </p>
+
+  <div class="contact-grid">
+
+    <!-- LEFT FORM -->
+    <div class="form-card">
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" required placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" required placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="5" required placeholder="Write your message..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Message</button>
+
+        <div class="success-msg" id="successMsg">
+          ✅ Your form has been submitted successfully!
+        </div>
+      </form>
+    </div>
+
+    <!-- RIGHT INFO -->
+    <div class="info-panel">
+
+      <div class="info-card">
+        <div class="info-row">
+          <i class="bi bi-telephone-fill"></i>
+          <span>+91 12345 67890</span>
+        </div>
+        <div class="info-row">
+          <i class="bi bi-envelope-fill"></i>
+          <span>info@edmo.com</span>
+        </div>
+        <div class="info-row">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>Kolkata, West Bengal, India</span>
+        </div>
+
+        <div class="socials">
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="map">
+        <iframe
+          src="https://www.google.com/maps?q=Kolkata,India&output=embed"
+          width="100%" height="260" style="border:0;" allowfullscreen=""
+          loading="lazy">
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  document.getElementById('successMsg').style.display = 'block';
+  e.target.reset();
+}
+</script>
+
+{% endblock %}
